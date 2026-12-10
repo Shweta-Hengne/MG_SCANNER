@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG-Scanner | MG Composite</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">MG</div>
+        <div>
+            <h2>MG-SCANNER</h2>
+            <span>MG COMPOSITE</span>
+        </div>
+    </div>
+
+    <div class="nav-right">
+        <span class="online-dot"></span>
+        System Online
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">PRODUCTION MANAGEMENT TOOL</p>
+            <h1>Daily QR Code Generator</h1>
+            <p class="subtitle">
+                Generate unique identification QR codes for every
+                manufactured part.
+            </p>
+        </div>
+        <div class="welcome-icon">▦</div>
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon blue">▦</div>
+            <div>
+                <p>Daily QR Limit</p>
+                <h2>500</h2>
+                <span>Maximum parts per day</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <p>QR Type</p>
+                <h2>Unique</h2>
+                <span>One QR per part</span>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon purple">↻</div>
+            <div>
+                <p>Serial Number</p>
+                <h2>Automatic</h2>
+                <span>Date-wise numbering</span>
+            </div>
+        </div>
+
+    </section>
+
+   <section class="generator-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Generate New QR Codes</h2>
+            <p>Create unique QR codes for today's production.</p>
+        </div>
+        <span class="tag">QR GENERATOR</span>
+    </div>
+
+    {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Production Date</label>
+                <input
+                    type="date"
+                    name="production_date"
+                    value="{{ today }}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Parts</label>
+                <input
+                    type="number"
+                    name="quantity"
+                    value="500"
+                    min="1"
+                    max="500"
+                    required>
+            </div>
+
+        </div>
+
+        <button class="generate-btn" type="submit">
+            Generate QR Codes →
+        </button>
+
+    </form>
+
+    <p class="note">
+        Every part receives one unique QR code.
+        Existing parts retain their original QR codes.
+    </p>
+
+</section>
+
+{% if generated_parts %}
+
+<section class="generator-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Generated QR Codes</h2>
+            <p>{{ generated_parts|length }} unique parts generated successfully.</p>
+        </div>
+        <span class="tag">SUCCESS</span>
+    </div>
+
+    <div class="qr-grid">
+
+        {% for part in generated_parts %}
+
+        <div class="qr-item">
+
+            <img
+                src="data:image/png;base64,{{ part.qr_image }}"
+                alt="QR Code">
+
+            <h3>{{ part.serial_number }}</h3>
+
+            <a
+                href="data:image/png;base64,{{ part.qr_image }}"
+                download="{{ part.serial_number }}.png">
+                Download QR
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+    <footer>
+        <p>© 2026 MG Composite | MG-Scanner</p>
+        <p>Daily Part Identification System</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

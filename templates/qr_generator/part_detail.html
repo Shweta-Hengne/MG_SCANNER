@@ -1,0 +1,67 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part Details | MG-Scanner</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">MG</div>
+        <div>
+            <h2>MG-SCANNER</h2>
+            <span>MG COMPOSITE</span>
+        </div>
+    </div>
+    <div class="nav-right">Part Tracking</div>
+</header>
+
+<main class="container">
+
+    <section class="generator-card">
+        <p class="eyebrow">PART IDENTIFICATION</p>
+        <h1>{{ part.serial_number }}</h1>
+        <p class="subtitle">Manufacturing Production History</p>
+
+        <div class="serial-preview">
+            <div>
+                <span>Part Serial Number</span>
+                <h3>{{ part.serial_number }}</h3>
+            </div>
+        </div>
+
+        <h2 style="margin: 30px 0 20px;">Production Stages</h2>
+
+        <div class="stage-list">
+            {% for stage in stages %}
+            <div class="stage-card">
+
+                <div>
+                    <h3>{{ stage.stage_order }}. {{ stage.stage_name }}</h3>
+                    <p>Last updated: {{ stage.updated_at|date:"d M Y, h:i A" }}</p>
+                </div>
+
+                <span class="stage-status status-{{ stage.status|slugify }}">
+                    {{ stage.status }}
+                </span>
+
+            </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 MG Composite | MG-Scanner</p>
+        <p>Part Tracking System</p>
+    </footer>
+
+</main>
+
+</body>
+</html>
