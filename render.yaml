@@ -1,0 +1,23 @@
+
+services:
+  - type: web
+    name: mg-scanner
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: mg-scanner-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "mg-scanner.onrender.com"
+
+databases:
+  - name: mg-scanner-db
+    databaseName: mg_scanner
+    user: mg_scanner_user
