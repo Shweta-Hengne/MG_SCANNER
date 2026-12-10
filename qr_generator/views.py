@@ -1,19 +1,17 @@
+
 import qrcode
 import base64
 
 from io import BytesIO
 from datetime import datetime
+
 from django.shortcuts import render, get_object_or_404
 from django.utils import timezone
 from django.db import transaction
 from django.urls import reverse
 
-from .models import Part, PartStage
+from .models import Part, PartStage, InspectionRecord
 
-
-# ==========================================
-# 1. DAILY QR CODE GENERATOR
-# ==========================================
 
 def home(request):
 
@@ -25,16 +23,13 @@ def home(request):
     if request.method == 'POST':
 
         try:
-            # Get production date
             production_date = datetime.strptime(
                 request.POST.get('production_date'),
                 '%Y-%m-%d'
             ).date()
 
-            # Get number of parts
             quantity = int(request.POST.get('quantity'))
 
-            # Validate quantity
             if quantity < 1 or quantity > 500:
                 raise ValueError(
                     "Enter quantity between 1 and 500."
@@ -42,21 +37,18 @@ def home(request):
 
             with transaction.atomic():
 
-                # Get existing parts for selected date
                 existing_parts = Part.objects.filter(
                     production_date=production_date
                 )
 
                 existing_count = existing_parts.count()
 
-                # Check daily QR limit
                 if existing_count + quantity > 500:
                     raise ValueError(
                         f"Only {500 - existing_count} QR codes "
                         "are available for this date."
                     )
 
-                # Generate date-wise serial number
                 prefix = (
                     f"MG-{production_date.strftime('%Y%m%d')}-"
                 )
@@ -74,20 +66,17 @@ def home(request):
                     default=0
                 )
 
-                # Generate unique QR codes
                 for i in range(1, quantity + 1):
 
                     serial_number = (
                         f"{prefix}{last_number + i:03d}"
                     )
 
-                    # Save part in database
                     part = Part.objects.create(
                         serial_number=serial_number,
                         production_date=production_date
                     )
 
-                    # Create website URL inside QR
                     part_url = request.build_absolute_uri(
                         reverse(
                             'part_detail',
@@ -95,7 +84,6 @@ def home(request):
                         )
                     )
 
-                    # Generate QR image
                     qr = qrcode.make(part_url)
 
                     buffer = BytesIO()
@@ -123,44 +111,56 @@ def home(request):
         }
     )
 
+
+
 def part_detail(request, token):
-    part = get_object_or_404(Part, qr_token=token)
+
+    part = get_object_or_404(
+        Part,
+        qr_token=token
+    )
 
     stages = [
         'Gelcoating',
         'Hand Lamination',
+        'Demoulding',
         'Trimming',
         'Casting',
+        'Finishing',
+        'QC',
+        'RFD',
     ]
 
-    for index, stage in enumerate(stages, start=1):
+    for index, stage_name in enumerate(stages, start=1):
+
         PartStage.objects.get_or_create(
             part=part,
-            stage_name=stage,
+            stage_name=stage_name,
             defaults={
-                'stage_order': index,
-                'status': 'Pending'
+                'stage_order': index
             }
         )
 
-    part_stages = PartStage.objects.filter(
-        part=part
-    ).order_by('stage_order')
+    part_stages = list(
+        PartStage.objects.filter(
+            part=part
+        ).order_by('stage_order')
+    )
 
-    return render(request, 'qr_generator/part_detail.html', {
-        'part': part,
-        'part_stages': part_stages,
-    })
+    current_stage = next(
+        (
+            stage for stage in part_stages
+            if stage.status != 'Passed'
+        ),
+        None
+    )
 
-    # Get all production stages
-    part_stages = part.stages.all()
-
-    # Display part information
     return render(
         request,
         'qr_generator/part_detail.html',
         {
             'part': part,
-            'stages': part_stages,
+            'part_stages': part_stages,
+            'current_stage': current_stage,
         }
     )
