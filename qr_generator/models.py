@@ -3,17 +3,30 @@ import uuid
 from django.db import models
 
 
-class Part(models.Model):
+PROJECT_CHOICES = [
+    ('Skylarck', 'Skylarck'),
+    ('Tigra', 'Tigra'),
+    ('Star-z', 'Star-z'),
+    ('Polestar', 'Polestar'),
+    ('LCV', 'LCV'),
+    ('Glider', 'Glider'),
+]
 
-    serial_number = models.CharField(
-        max_length=50,
-        unique=True
-    )
+
+class Part(models.Model):
+    serial_number = models.CharField(max_length=50, unique=True)
 
     part_name = models.CharField(
         max_length=150,
         blank=True,
         default="Part name not entered"
+    )
+
+    project_name = models.CharField(
+        max_length=50,
+        choices=PROJECT_CHOICES,
+        blank=True,
+        default=''
     )
 
     qr_token = models.UUIDField(
@@ -24,9 +37,32 @@ class Part(models.Model):
 
     production_date = models.DateField()
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
+    gelcoating_production_date = models.DateField(
+        null=True,
+        blank=True
     )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    mould_no = models.CharField(
+        max_length=50,
+        blank=True,
+        default=''
+    )
+
+    gelcoat_batch_no = models.CharField(
+        max_length=50,
+        blank=True,
+        default=''
+    )
+
+    resin_batch_no = models.CharField(
+        max_length=50,
+        blank=True,
+        default=''
+    )
+
+    is_rejected = models.BooleanField(default=False)
 
     class Meta:
         ordering = ['-created_at']
@@ -40,12 +76,10 @@ class PartStage(models.Model):
     STAGE_CHOICES = [
         ('Gelcoating', 'Gelcoating'),
         ('Hand Lamination', 'Hand Lamination'),
-        ('Demoulding', 'Demoulding'),
         ('Trimming', 'Trimming'),
-        ('Casting', 'Casting'),
         ('Finishing', 'Finishing'),
         ('QC', 'QC'),
-        ('RFD', 'RFD'),
+        ('Dispatch', 'Dispatch'),
     ]
 
     STATUS_CHOICES = [
@@ -53,6 +87,7 @@ class PartStage(models.Model):
         ('In Progress', 'In Progress'),
         ('Rework Required', 'Rework Required'),
         ('Passed', 'Passed'),
+        ('Rejected', 'Rejected'),
     ]
 
     part = models.ForeignKey(
@@ -74,13 +109,10 @@ class PartStage(models.Model):
 
     stage_order = models.PositiveSmallIntegerField()
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['stage_order']
-
         constraints = [
             models.UniqueConstraint(
                 fields=['part', 'stage_name'],
@@ -90,11 +122,30 @@ class PartStage(models.Model):
 
     def __str__(self):
         return f"{self.part.serial_number} - {self.stage_name}"
+
+
+class RejectionApprover(models.Model):
+    name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    password_hash = models.CharField(
+        max_length=256
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
 class InspectionRecord(models.Model):
 
     RESULT_CHOICES = [
         ('OK', 'OK'),
         ('NOT OK', 'NOT OK'),
+        ('REJECT', 'REJECT'),
     ]
 
     stage = models.ForeignKey(
@@ -103,9 +154,7 @@ class InspectionRecord(models.Model):
         related_name='inspection_records'
     )
 
-    defect_name = models.CharField(
-        max_length=150
-    )
+    defect_name = models.CharField(max_length=150)
 
     result = models.CharField(
         max_length=10,
@@ -117,9 +166,19 @@ class InspectionRecord(models.Model):
         blank=True
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
+    rejected_by = models.CharField(
+        max_length=100,
+        blank=True,
+        default=''
     )
+
+    approved_by = models.CharField(
+        max_length=100,
+        blank=True,
+        default=''
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at']

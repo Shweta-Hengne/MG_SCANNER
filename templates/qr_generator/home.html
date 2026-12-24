@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -6,42 +7,235 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MG-Scanner | MG Composite</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .label-card {
+            background: white;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 900px;
+            page-break-inside: avoid;
+        }
+
+        .production-label {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            color: #222;
+            border: 2px solid #222;
+        }
+
+        .production-label td {
+            border: 1px solid #222;
+            padding: 9px;
+            font-size: 16px;
+            height: 48px;
+            overflow-wrap: anywhere;
+        }
+
+        .company-cell {
+            text-align: center;
+            height: 130px !important;
+        }
+
+        .company-logo {
+            width: 95px;
+            height: 85px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .company-name {
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .label-field {
+            font-weight: bold;
+        }
+
+        .qr-cell {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .qr-heading {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .qr-cell img {
+            width: 165px;
+            height: 165px;
+            object-fit: contain;
+        }
+
+        .qr-serial {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .handwriting-space {
+            height: 65px !important;
+        }
+
+        .print-label-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 13px 28px;
+            background: #17365d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        @media print {
+
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+
+            .navbar,
+            .container > .welcome,
+            .container > .stats,
+            .generator-card,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+
+            .container {
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .label-card {
+                display: block !important;
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 5mm;
+                page-break-after: always;
+                break-after: page;
+            }
+
+            .production-label {
+                width: 100%;
+                border: 2px solid black;
+            }
+
+            .production-label td {
+                border: 1px solid black;
+                color: black;
+            }
+
+            .company-logo {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .label-card {
+                padding: 5px;
+                overflow-x: auto;
+            }
+
+            .production-label {
+                min-width: 550px;
+            }
+
+            .qr-cell img {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="navbar">
+
     <div class="brand">
-        <div class="brand-icon">MG</div>
+
+        <img
+            src="{% static 'images/mg-logo.jpeg' %}"
+            alt="MG Composite Logo"
+            class="brand-logo">
+
         <div>
             <h2>MG-SCANNER</h2>
             <span>MG COMPOSITE</span>
         </div>
+
     </div>
 
     <div class="nav-right">
         <span class="online-dot"></span>
         System Online
     </div>
+
 </header>
 
 <main class="container">
 
+    <!-- WELCOME SECTION -->
+
     <section class="welcome">
+
         <div>
             <p class="eyebrow">PRODUCTION MANAGEMENT TOOL</p>
+
             <h1>Daily QR Code Generator</h1>
+
             <p class="subtitle">
                 Generate unique identification QR codes for every
                 manufactured part.
             </p>
         </div>
+
         <div class="welcome-icon">▦</div>
+
     </section>
+
+
+    <!-- STATISTICS -->
 
     <section class="stats">
 
         <div class="stat-card">
             <div class="stat-icon blue">▦</div>
+
             <div>
                 <p>Daily QR Limit</p>
                 <h2>500</h2>
@@ -51,6 +245,7 @@
 
         <div class="stat-card">
             <div class="stat-icon green">✓</div>
+
             <div>
                 <p>QR Type</p>
                 <h2>Unique</h2>
@@ -60,6 +255,7 @@
 
         <div class="stat-card">
             <div class="stat-icon purple">↻</div>
+
             <div>
                 <p>Serial Number</p>
                 <h2>Automatic</h2>
@@ -69,101 +265,306 @@
 
     </section>
 
-   <section class="generator-card">
 
-    <div class="section-heading">
-        <div>
-            <h2>Generate New QR Codes</h2>
-            <p>Create unique QR codes for today's production.</p>
-        </div>
-        <span class="tag">QR GENERATOR</span>
-    </div>
+    <!-- QR GENERATOR FORM -->
 
-    {% if error %}
-        <div class="error-message">
-            {{ error }}
-        </div>
-    {% endif %}
+    <section class="generator-card">
 
-    <form method="POST">
-        {% csrf_token %}
+        <div class="section-heading">
 
-        <div class="form-grid">
-
-            <div class="form-group">
-                <label>Production Date</label>
-                <input
-                    type="date"
-                    name="production_date"
-                    value="{{ today }}"
-                    required>
+            <div>
+                <h2>Generate New QR Codes</h2>
+                <p>Create unique QR codes for production parts.</p>
             </div>
 
-            <div class="form-group">
-                <label>Number of Parts</label>
-                <input
-                    type="number"
-                    name="quantity"
-                    value="500"
-                    min="1"
-                    max="500"
-                    required>
+            <span class="tag">QR GENERATOR</span>
+
+        </div>
+
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <!-- PROJECT NAME -->
+
+                <div class="form-group">
+
+                    <label>Project Name</label>
+
+                    <select name="project_name" id="project_name" required>
+
+                        <option value="">Select Project</option>
+
+                        {% for value, label in project_choices %}
+
+                            <option value="{{ value }}" {% if selected_project == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- PART NAME -->
+
+                <div class="form-group">
+
+                    <label>Part Name</label>
+
+                    <select
+                        name="part_name"
+                        id="part_name"
+                        required
+                        disabled>
+
+                        <option value="">
+                            Please select project name first
+                        </option>
+
+                    </select>
+
+                    <input
+                        type="hidden"
+                        id="selected_part_value"
+                        value="{{ selected_part|escape }}">
+
+                </div>
+
+
+                <!-- QUANTITY -->
+
+                <div class="form-group">
+
+                    <label>Quantity of QR</label>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="500"
+                        required>
+
+                </div>
+
             </div>
 
-        </div>
+            <button class="generate-btn" type="submit">
+                Generate QR Codes →
+            </button>
 
-        <button class="generate-btn" type="submit">
-            Generate QR Codes →
-        </button>
+        </form>
 
-    </form>
+        <p class="note">
+            Every part receives one unique QR code.
+            Existing parts retain their original QR codes.
+        </p>
 
-    <p class="note">
-        Every part receives one unique QR code.
-        Existing parts retain their original QR codes.
-    </p>
+    </section>
 
-</section>
 
-{% if generated_parts %}
+    <!-- GENERATED QR LABELS -->
 
-<section class="generator-card">
+    {% if generated_parts %}
 
-    <div class="section-heading">
-        <div>
-            <h2>Generated QR Codes</h2>
-            <p>{{ generated_parts|length }} unique parts generated successfully.</p>
-        </div>
-        <span class="tag">SUCCESS</span>
-    </div>
+        <section class="generator-card no-print">
 
-    <div class="qr-grid">
+            <div class="section-heading">
+
+                <div>
+                    <h2>Generated QR Codes</h2>
+
+                    <p>
+                        {{ generated_parts|length }}
+                        unique parts generated successfully.
+                    </p>
+                </div>
+
+                <span class="tag">SUCCESS</span>
+
+            </div>
+
+            <button
+                type="button"
+                class="print-label-btn"
+                onclick="window.print()">
+
+                Print All Labels
+
+            </button>
+
+        </section>
+
 
         {% for part in generated_parts %}
 
-        <div class="qr-item">
+            <section class="label-card">
 
-            <img
-                src="data:image/png;base64,{{ part.qr_image }}"
-                alt="QR Code">
+                <table class="production-label">
 
-            <h3>{{ part.serial_number }}</h3>
+                    <colgroup>
+                        <col style="width:17%">
+                        <col style="width:18%">
+                        <col style="width:17%">
+                        <col style="width:18%">
+                        <col style="width:30%">
+                    </colgroup>
 
-            <a
-                href="data:image/png;base64,{{ part.qr_image }}"
-                download="{{ part.serial_number }}.png">
-                Download QR
-            </a>
 
-        </div>
+                    <!-- COMPANY LOGO AND QR CODE -->
+
+                    <tr>
+
+                        <td colspan="4" class="company-cell">
+
+                            <img
+                                src="{% static 'images/mg-logo.jpeg' %}"
+                                alt="MG Composite Logo"
+                                class="company-logo">
+
+                            <div class="company-name">
+                                MG COMPOSITE
+                            </div>
+
+                        </td>
+
+                        <td rowspan="7" class="qr-cell">
+
+                            <div class="qr-heading">
+                                QR CODE
+                            </div>
+
+                            <img
+                                src="data:image/png;base64,{{ part.qr_image }}"
+                                alt="QR Code">
+
+                            <div class="qr-serial">
+                                {{ part.serial_number }}
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- PROJECT AND PRODUCTION DATE -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Project
+                        </td>
+
+                        <td>
+                            {{ part.project_name }}
+                        </td>
+
+                        <td class="label-field">
+                            Production Date
+                        </td>
+
+                        <td class="handwriting-space">
+                            &nbsp;
+                        </td>
+
+                    </tr>
+
+
+                    <!-- PART NAME -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Part Name
+                        </td>
+
+                        <td colspan="3">
+                            {{ part.part_name }}
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SERIAL NUMBER -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Part Serial No.
+                        </td>
+
+                        <td colspan="3">
+                            {{ part.serial_number }}
+                        </td>
+
+                    </tr>
+
+
+                    <!-- MOULD NUMBER -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Mould No.
+                        </td>
+
+                        <td colspan="3" class="handwriting-space">
+                            &nbsp;
+                        </td>
+
+                    </tr>
+
+
+                    <!-- GELCOAT BATCH NUMBER -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Gelcoat Batch No.
+                        </td>
+
+                        <td colspan="3" class="handwriting-space">
+                            &nbsp;
+                        </td>
+
+                    </tr>
+
+
+                    <!-- RESIN BATCH NUMBER -->
+
+                    <tr>
+
+                        <td class="label-field">
+                            Resin Batch No.
+                        </td>
+
+                        <td colspan="3" class="handwriting-space">
+                            &nbsp;
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </section>
 
         {% endfor %}
 
-    </div>
+    {% endif %}
 
-</section>
 
-{% endif %}
+    <!-- FOOTER -->
 
     <footer>
         <p>© 2026 MG Composite | MG-Scanner</p>
@@ -171,6 +572,106 @@
     </footer>
 
 </main>
+
+
+{{ project_parts|json_script:"project-parts-data" }}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const projectSelect = document.getElementById("project_name");
+
+    const partSelect = document.getElementById("part_name");
+
+    const selectedPartInput = document.getElementById(
+        "selected_part_value"
+    );
+
+    const projectParts = JSON.parse(
+        document.getElementById("project-parts-data").textContent
+    );
+
+
+    function updatePartOptions() {
+
+        const selectedProject = projectSelect.value;
+
+        const availableParts = projectParts[selectedProject] || [];
+
+        const previouslySelectedPart = selectedPartInput.value;
+
+        partSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+
+        placeholder.value = "";
+
+        placeholder.textContent = selectedProject
+            ? "Select Part Name"
+            : "Please select project name first";
+
+        partSelect.appendChild(placeholder);
+
+
+        if (!selectedProject) {
+
+            partSelect.disabled = true;
+
+            selectedPartInput.value = "";
+
+            return;
+        }
+
+
+        availableParts.forEach(function (partName) {
+
+            const option = document.createElement("option");
+
+            option.value = partName;
+
+            option.textContent = partName;
+
+            if (partName === previouslySelectedPart) {
+                option.selected = true;
+            }
+
+            partSelect.appendChild(option);
+
+        });
+
+
+        partSelect.disabled = false;
+
+
+        if (!availableParts.includes(previouslySelectedPart)) {
+            partSelect.value = "";
+        }
+
+    }
+
+
+    projectSelect.addEventListener("change", function () {
+
+        selectedPartInput.value = "";
+
+        updatePartOptions();
+
+    });
+
+
+    partSelect.addEventListener("change", function () {
+
+        selectedPartInput.value = partSelect.value;
+
+    });
+
+
+    updatePartOptions();
+
+});
+
+</script>
 
 </body>
 </html>

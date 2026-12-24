@@ -12,21 +12,17 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 import dj_database_url
 from pathlib import Path
-
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-
-
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.environ.get(
     'zf-rqgt&b%jgg8g+#2&v7z@*2vf_@xhqo&4fsyoqx5(#81=hnv',
     'django-insecure-local-development-only'
 )
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+DEBUG = True
 
 ALLOWED_HOSTS = [
     'localhost',
@@ -50,14 +46,6 @@ SECURE_PROXY_SSL_HEADER = (
     'https'
 )
 
-SECURE_SSL_REDIRECT = not DEBUG
-
-SESSION_COOKIE_SECURE = not DEBUG
-
-CSRF_COOKIE_SECURE = not DEBUG
-
-SECURE_HSTS_SECONDS = 0
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',

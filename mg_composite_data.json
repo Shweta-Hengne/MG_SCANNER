@@ -1,0 +1,398 @@
+[
+{
+  "model": "qr_generator.part",
+  "pk": 501,
+  "fields": {
+    "serial_number": "MG-20261210-001",
+    "part_name": "Part name not entered",
+    "qr_token": "219c4859-c20e-41c5-844c-b9c3f339c698",
+    "production_date": "2026-12-10",
+    "created_at": "2026-12-10T09:42:57.773Z"
+  }
+},
+{
+  "model": "qr_generator.part",
+  "pk": 502,
+  "fields": {
+    "serial_number": "MG-20261210-002",
+    "part_name": "Part name not entered",
+    "qr_token": "9c90ea09-325f-492a-b7d0-91140034c150",
+    "production_date": "2026-12-10",
+    "created_at": "2026-12-10T09:54:02.562Z"
+  }
+},
+{
+  "model": "qr_generator.part",
+  "pk": 503,
+  "fields": {
+    "serial_number": "MG-20261211-001",
+    "part_name": "Part name not entered",
+    "qr_token": "b619a211-f3e7-46ab-972f-6e0d357809a2",
+    "production_date": "2026-12-11",
+    "created_at": "2026-12-11T09:25:56.409Z"
+  }
+},
+{
+  "model": "qr_generator.part",
+  "pk": 504,
+  "fields": {
+    "serial_number": "MG-20261211-002",
+    "part_name": "Part name not entered",
+    "qr_token": "369b5c44-cdf5-4b66-b3f3-d0617a8adb2c",
+    "production_date": "2026-12-11",
+    "created_at": "2026-12-11T09:38:53.561Z"
+  }
+},
+{
+  "model": "qr_generator.part",
+  "pk": 505,
+  "fields": {
+    "serial_number": "MG-20261211-003",
+    "part_name": "Part name not entered",
+    "qr_token": "4c675ce9-fbbc-48dc-9f64-c3d7060f967d",
+    "production_date": "2026-12-11",
+    "created_at": "2026-12-11T09:46:17.657Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 1,
+  "fields": {
+    "part": 503,
+    "stage_name": "Gelcoating",
+    "status": "In Progress",
+    "stage_order": 1,
+    "updated_at": "2026-12-11T09:31:17.788Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 2,
+  "fields": {
+    "part": 503,
+    "stage_name": "Hand Lamination",
+    "status": "Pending",
+    "stage_order": 2,
+    "updated_at": "2026-12-11T09:29:03.026Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 3,
+  "fields": {
+    "part": 503,
+    "stage_name": "Demoulding",
+    "status": "Pending",
+    "stage_order": 3,
+    "updated_at": "2026-12-11T09:29:03.032Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 4,
+  "fields": {
+    "part": 503,
+    "stage_name": "Trimming",
+    "status": "Pending",
+    "stage_order": 4,
+    "updated_at": "2026-12-11T09:29:03.038Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 5,
+  "fields": {
+    "part": 503,
+    "stage_name": "Casting",
+    "status": "Pending",
+    "stage_order": 5,
+    "updated_at": "2026-12-11T09:29:03.044Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 6,
+  "fields": {
+    "part": 503,
+    "stage_name": "Finishing",
+    "status": "Pending",
+    "stage_order": 6,
+    "updated_at": "2026-12-11T09:29:03.051Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 7,
+  "fields": {
+    "part": 503,
+    "stage_name": "QC",
+    "status": "Pending",
+    "stage_order": 7,
+    "updated_at": "2026-12-11T09:29:03.057Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 8,
+  "fields": {
+    "part": 503,
+    "stage_name": "RFD",
+    "status": "Pending",
+    "stage_order": 8,
+    "updated_at": "2026-12-11T09:29:03.063Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 9,
+  "fields": {
+    "part": 504,
+    "stage_name": "Gelcoating",
+    "status": "Passed",
+    "stage_order": 1,
+    "updated_at": "2026-12-11T09:39:58.384Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 10,
+  "fields": {
+    "part": 504,
+    "stage_name": "Hand Lamination",
+    "status": "Rework Required",
+    "stage_order": 2,
+    "updated_at": "2026-12-11T09:40:10.646Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 11,
+  "fields": {
+    "part": 504,
+    "stage_name": "Demoulding",
+    "status": "Pending",
+    "stage_order": 3,
+    "updated_at": "2026-12-11T09:39:41.354Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 12,
+  "fields": {
+    "part": 504,
+    "stage_name": "Trimming",
+    "status": "Pending",
+    "stage_order": 4,
+    "updated_at": "2026-12-11T09:39:41.361Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 13,
+  "fields": {
+    "part": 504,
+    "stage_name": "Casting",
+    "status": "Pending",
+    "stage_order": 5,
+    "updated_at": "2026-12-11T09:39:41.367Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 14,
+  "fields": {
+    "part": 504,
+    "stage_name": "Finishing",
+    "status": "Pending",
+    "stage_order": 6,
+    "updated_at": "2026-12-11T09:39:41.373Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 15,
+  "fields": {
+    "part": 504,
+    "stage_name": "QC",
+    "status": "Pending",
+    "stage_order": 7,
+    "updated_at": "2026-12-11T09:39:41.380Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 16,
+  "fields": {
+    "part": 504,
+    "stage_name": "RFD",
+    "status": "Pending",
+    "stage_order": 8,
+    "updated_at": "2026-12-11T09:39:41.386Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 17,
+  "fields": {
+    "part": 505,
+    "stage_name": "Gelcoating",
+    "status": "Passed",
+    "stage_order": 1,
+    "updated_at": "2026-12-11T09:46:58.102Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 18,
+  "fields": {
+    "part": 505,
+    "stage_name": "Hand Lamination",
+    "status": "Passed",
+    "stage_order": 2,
+    "updated_at": "2026-12-11T09:47:22.137Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 19,
+  "fields": {
+    "part": 505,
+    "stage_name": "Demoulding",
+    "status": "Pending",
+    "stage_order": 3,
+    "updated_at": "2026-12-11T09:46:44.951Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 20,
+  "fields": {
+    "part": 505,
+    "stage_name": "Trimming",
+    "status": "Pending",
+    "stage_order": 4,
+    "updated_at": "2026-12-11T09:46:44.956Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 21,
+  "fields": {
+    "part": 505,
+    "stage_name": "Casting",
+    "status": "Pending",
+    "stage_order": 5,
+    "updated_at": "2026-12-11T09:46:44.962Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 22,
+  "fields": {
+    "part": 505,
+    "stage_name": "Finishing",
+    "status": "Pending",
+    "stage_order": 6,
+    "updated_at": "2026-12-11T09:46:44.968Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 23,
+  "fields": {
+    "part": 505,
+    "stage_name": "QC",
+    "status": "Pending",
+    "stage_order": 7,
+    "updated_at": "2026-12-11T09:46:44.974Z"
+  }
+},
+{
+  "model": "qr_generator.partstage",
+  "pk": 24,
+  "fields": {
+    "part": 505,
+    "stage_name": "RFD",
+    "status": "Pending",
+    "stage_order": 8,
+    "updated_at": "2026-12-11T09:46:44.980Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 1,
+  "fields": {
+    "stage": 1,
+    "defect_name": "No defect",
+    "result": "OK",
+    "worker_name": "abc",
+    "created_at": "2026-12-11T09:29:42.836Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 2,
+  "fields": {
+    "stage": 1,
+    "defect_name": "No defect",
+    "result": "OK",
+    "worker_name": "shweta",
+    "created_at": "2026-12-11T09:31:17.783Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 3,
+  "fields": {
+    "stage": 9,
+    "defect_name": "No defect",
+    "result": "OK",
+    "worker_name": "shweta",
+    "created_at": "2026-12-11T09:39:58.378Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 4,
+  "fields": {
+    "stage": 10,
+    "defect_name": "Cracks",
+    "result": "NOT OK",
+    "worker_name": "shweta",
+    "created_at": "2026-12-11T09:40:10.641Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 5,
+  "fields": {
+    "stage": 17,
+    "defect_name": "No defect",
+    "result": "OK",
+    "worker_name": "jBAj",
+    "created_at": "2026-12-11T09:46:58.095Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 6,
+  "fields": {
+    "stage": 18,
+    "defect_name": "Uneven coating",
+    "result": "NOT OK",
+    "worker_name": "sjjkzsjz",
+    "created_at": "2026-12-11T09:47:07.819Z"
+  }
+},
+{
+  "model": "qr_generator.inspectionrecord",
+  "pk": 7,
+  "fields": {
+    "stage": 18,
+    "defect_name": "No defect",
+    "result": "OK",
+    "worker_name": "sjbjz",
+    "created_at": "2026-12-11T09:47:22.132Z"
+  }
+}
+]

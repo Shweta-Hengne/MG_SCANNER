@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Scanner | Stage Inspection</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: #102b50;
+            color: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 { margin-top: 0; color: #102b50; }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .detail small {
+            display: block;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .journey {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .journey span {
+            background: #e2e8f0;
+            padding: 9px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .journey .active {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin: 16px 0 7px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        .radio-option input {
+            width: auto;
+            margin: 0;
+        }
+
+        .warning {
+            display: none;
+            padding: 15px;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #9f1239;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .approval {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #1557a0;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .button:hover { background: #0f3d73; }
+
+        .back {
+            display: inline-block;
+            margin: 5px 0 20px;
+            color: #1557a0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .details { grid-template-columns: 1fr; }
+            .card { padding: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>MG-SCANNER</h1>
+        <p>MG COMPOSITE | Worker Inspection</p>
+    </div>
+
+    <div class="card">
+        <h2>Stage Inspection</h2>
+        <p>Complete the inspection details for the current production stage.</p>
+
+        <h3>Production Journey</h3>
+
+        <div class="journey">
+            {% for stage_name in stage_names %}
+                <span class="{% if stage_name == stage.stage_name %}active{% endif %}">
+                    {{ forloop.counter }}. {{ stage_name }}
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Part Information</h2>
+
+        <div class="details">
+            <div class="detail">
+                <small>Part Number</small>
+                <strong>{{ part.serial_number }}</strong>
+            </div>
+
+            <div class="detail">
+                <small>Part Name</small>
+                <strong>{{ part.part_name }}</strong>
+            </div>
+
+            <div class="detail">
+                <small>Project</small>
+                <strong>{{ part.project_name }}</strong>
+            </div>
+
+            <div class="detail">
+                <small>Gelcoating Production Date</small>
+                <strong>
+                    {% if part.gelcoating_production_date %}
+                        {{ part.gelcoating_production_date|date:"d M Y" }}
+                    {% else %}
+                        Not entered yet
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="detail">
+                <small>Current Stage</small>
+                <strong>{{ stage.stage_name }}</strong>
+            </div>
+        </div>
+    </div>
+
+    {% if password_required %}
+
+        <div class="card">
+            <h2>Stage Password Required</h2>
+
+            <p>Enter the authorized password to continue.</p>
+
+            {% if password_error %}
+                <div class="error">{{ password_error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label for="stage_password">Enter Password</label>
+
+                <input
+                    type="password"
+                    name="stage_password"
+                    id="stage_password"
+                    required
+                    placeholder="Enter stage password"
+                >
+
+                <button class="button" type="submit">
+                    Verify Password
+                </button>
+            </form>
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h2>Inspection Details</h2>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" id="inspectionForm">
+                {% csrf_token %}
+
+                {% if stage.stage_name == 'Gelcoating' %}
+                    <h3>Gelcoating Details</h3>
+
+                    <label for="mould_no">Mould No.</label>
+
+                    <select name="mould_no" id="mould_no" required>
+                        <option value="">Select Mould No.</option>
+
+                        {% for mould in mould_choices %}
+                            <option value="{{ mould }}"
+                                {% if mould_no == mould %}selected{% endif %}>
+                                {{ mould }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="gelcoat_batch_no">Gelcoat Batch No.</label>
+
+                    <input
+                        type="text"
+                        name="gelcoat_batch_no"
+                        id="gelcoat_batch_no"
+                        value="{{ gelcoat_batch_no }}"
+                        required
+                    >
+                {% endif %}
+
+                {% if stage.stage_name == 'Hand Lamination' %}
+                    <h3>Hand Lamination Details</h3>
+
+                    <label for="resin_batch_no">Resin Batch No.</label>
+
+                    <input
+                        type="text"
+                        name="resin_batch_no"
+                        id="resin_batch_no"
+                        value="{{ resin_batch_no }}"
+                        required
+                    >
+                {% endif %}
+
+                <h3>Worker Information</h3>
+
+                <label for="worker_name">Worker Name</label>
+
+                <input
+                    type="text"
+                    name="worker_name"
+                    id="worker_name"
+                    required
+                    placeholder="Enter worker name"
+                >
+
+                <h3>Inspection Result</h3>
+
+                <p>Select one inspection result below.</p>
+
+                <label class="radio-option">
+                    <input
+                        type="radio"
+                        name="result"
+                        value="OK"
+                        required
+                    >
+                    ✓ OK - No Defect
+                </label>
+
+                <label class="radio-option">
+                    <input
+                        type="radio"
+                        name="result"
+                        value="NOT OK"
+                    >
+                    ⚠ NOT OK - Rework Required
+                </label>
+
+                <label class="radio-option">
+                    <input
+                        type="radio"
+                        name="result"
+                        value="REJECT"
+                    >
+                    ✕ REJECT - Reject Entire Part
+                </label>
+
+                <div id="defectSection" style="display:none;">
+
+                    <label for="defect_name">
+                        Defect Type / Rejection Reason
+                    </label>
+
+                    <select name="defect_name" id="defect_name">
+                        <option value="">-- Select Defect --</option>
+
+                        {% for defect in defects %}
+                            <option value="{{ defect }}">
+                                {{ defect }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <small>
+                        Select a defect when choosing NOT OK or REJECT.
+                    </small>
+                </div>
+
+                <div class="warning" id="rejectWarning">
+                    <strong>Rejection Approval Required!</strong>
+                    <p>
+                        The selected authorized person must enter
+                        their password before this part can be rejected.
+                    </p>
+                </div>
+
+                <div class="approval" id="rejectApprovalFields">
+
+                    <h3>Rejection Approval</h3>
+
+                    <label for="approver_name">Approver Name</label>
+
+                    <select name="approver_name" id="approver_name">
+                        <option value="">Select Approver</option>
+
+                        {% for approver in rejection_approvers %}
+                            <option value="{{ approver }}">
+                                {{ approver }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="approver_password">Approver Password</label>
+
+                    <input
+                        type="password"
+                        name="approver_password"
+                        id="approver_password"
+                        placeholder="Enter selected person's password"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <button type="submit" class="button">
+                    Submit Inspection
+                </button>
+
+            </form>
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'part_detail' part.qr_token %}" class="back">
+        ← Back to Production Journey
+    </a>
+
+    <div class="footer">
+        © 2026 MG Composite | Production Tracking System
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const resultInputs = document.querySelectorAll(
+        'input[name="result"]'
+    );
+
+    const defectSection = document.getElementById('defectSection');
+    const defectSelect = document.getElementById('defect_name');
+    const rejectWarning = document.getElementById('rejectWarning');
+    const approvalFields = document.getElementById('rejectApprovalFields');
+    const approverSelect = document.getElementById('approver_name');
+    const approverPassword = document.getElementById('approver_password');
+
+    function updateInspectionFields() {
+
+        const selected = document.querySelector(
+            'input[name="result"]:checked'
+        );
+
+        const result = selected ? selected.value : '';
+
+        const isNotOk = result === 'NOT OK';
+        const isReject = result === 'REJECT';
+        const needsDefect = isNotOk || isReject;
+
+        if (defectSection) {
+            defectSection.style.display =
+                needsDefect ? 'block' : 'none';
+        }
+
+        if (defectSelect) {
+            defectSelect.required = needsDefect;
+
+            if (!needsDefect) {
+                defectSelect.value = '';
+            }
+        }
+
+        if (rejectWarning) {
+            rejectWarning.style.display =
+                isReject ? 'block' : 'none';
+        }
+
+        if (approvalFields) {
+            approvalFields.style.display =
+                isReject ? 'block' : 'none';
+        }
+
+        if (approverSelect) {
+            approverSelect.required = isReject;
+
+            if (!isReject) {
+                approverSelect.value = '';
+            }
+        }
+
+        if (approverPassword) {
+            approverPassword.required = isReject;
+
+            if (!isReject) {
+                approverPassword.value = '';
+            }
+        }
+    }
+
+    resultInputs.forEach(function (input) {
+        input.addEventListener('change', updateInspectionFields);
+    });
+
+    updateInspectionFields();
+});
+</script>
+
+</body>
+</html>

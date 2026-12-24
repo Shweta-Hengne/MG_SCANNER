@@ -1,0 +1,189 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Scanner | Worker Inspection</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .worker-page {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .part-info, .current-stage, .stage-item {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        .part-info h1 {
+            color: #172554;
+            font-size: 26px;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .current-stage {
+            border: 2px solid #2563eb;
+            background: #eff6ff;
+        }
+
+        .current-stage h2 {
+            color: #1d4ed8;
+        }
+
+        .stage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stage-item h3 {
+            margin: 0 0 6px;
+            color: #172554;
+        }
+
+        .stage-item p {
+            margin: 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .stage-status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-passed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-pending {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .status-in-progress {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-rework-required {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .locked-stage {
+            opacity: .6;
+        }
+
+        @media(max-width: 500px) {
+            .stage-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .worker-page {
+                margin: 15px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">MG</div>
+        <div>
+            <h2>MG-SCANNER</h2>
+            <span>MG COMPOSITE</span>
+        </div>
+    </div>
+    <div class="nav-right">Worker Inspection</div>
+</header>
+
+<main class="worker-page">
+
+    <section class="part-info">
+        <p class="info-label">PART IDENTIFICATION</p>
+        <h1>{{ part.serial_number }}</h1>
+
+        <p>
+            <strong>Part Name:</strong>
+            {{ part.part_name }}
+        </p>
+
+        <p>
+            <strong>Production Date:</strong>
+            {{ part.production_date|date:"d M Y" }}
+        </p>
+    </section>
+
+    {% if current_stage %}
+
+    <section class="current-stage">
+        <p class="info-label">CURRENT PRODUCTION STAGE</p>
+        <h2>{{ current_stage.stage_name }}</h2>
+        <p>Scan successful. This is the next stage awaiting completion.</p>
+        <span class="stage-status status-{{ current_stage.status|slugify }}">
+            {{ current_stage.status }}
+        </span>
+    </section>
+
+    {% else %}
+
+    <section class="current-stage">
+        <h2>Production Completed</h2>
+        <p>All production stages are marked as passed.</p>
+    </section>
+
+    {% endif %}
+
+    <h2>Production Journey</h2>
+
+    {% for stage in part_stages %}
+
+    <section class="stage-item">
+
+        <div>
+            <h3>{{ stage.stage_order }}. {{ stage.stage_name }}</h3>
+            <p>
+                Last updated:
+                {{ stage.updated_at|date:"d M Y, h:i A" }}
+            </p>
+        </div>
+
+        <span class="stage-status status-{{ stage.status|slugify }}">
+            {{ stage.status }}
+        </span>
+
+    </section>
+
+    {% endfor %}
+
+    <footer>
+        <p>© 2026 MG Composite | MG Scanner</p>
+        <p>Production Tracking System</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

@@ -1,106 +1,172 @@
 
-{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MG Scanner | Worker Inspection</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>MG Scanner | Production Journey</title>
 
     <style>
-        .worker-page {
-            max-width: 850px;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 22px;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        header span {
+            color: #bfdbfe;
+            font-size: 12px;
+        }
+
+        .container {
+            max-width: 650px;
             margin: 30px auto;
             padding: 15px;
         }
 
-        .part-info, .current-stage, .stage-item {
+        .card {
             background: white;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
         }
 
-        .part-info h1 {
-            color: #172554;
-            font-size: 26px;
+        h1 {
+            font-size: 24px;
+            margin-top: 0;
         }
 
-        .info-label {
-            color: #64748b;
-            font-size: 13px;
+        h3 {
+            margin-top: 22px;
+        }
+
+        .details {
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 10px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            overflow-wrap: anywhere;
         }
 
         .current-stage {
-            border: 2px solid #2563eb;
             background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid #2563eb;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
         }
 
-        .current-stage h2 {
-            color: #1d4ed8;
-        }
-
-        .stage-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .stage-item h3 {
-            margin: 0 0 6px;
-            color: #172554;
-        }
-
-        .stage-item p {
-            margin: 0;
-            color: #64748b;
-            font-size: 12px;
-        }
-
-        .stage-status {
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
+        .stage-name {
+            font-size: 20px;
             font-weight: bold;
-            white-space: nowrap;
-        }
-
-        .status-passed {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .status-pending {
-            background: #f1f5f9;
-            color: #475569;
-        }
-
-        .status-in-progress {
-            background: #dbeafe;
             color: #1d4ed8;
         }
 
-        .status-rework-required {
+        .status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button, .open-link {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .open-link:hover {
+            background: #1d4ed8;
+        }
+
+        .rejected {
             background: #fee2e2;
             color: #991b1b;
+            border: 1px solid #fca5a5;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.7;
         }
 
-        .locked-stage {
-            opacity: .6;
+        .completed {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .rework {
+            background: #ffedd5;
+            color: #9a3412;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
         }
 
         @media(max-width: 500px) {
-            .stage-item {
-                align-items: flex-start;
-                flex-direction: column;
+            .container {
+                margin: 12px auto;
             }
 
-            .worker-page {
-                margin: 15px auto;
+            .card {
+                padding: 18px;
             }
         }
     </style>
@@ -108,79 +174,181 @@
 
 <body>
 
-<header class="navbar">
-    <div class="brand">
-        <div class="brand-icon">MG</div>
-        <div>
-            <h2>MG-SCANNER</h2>
-            <span>MG COMPOSITE</span>
-        </div>
-    </div>
-    <div class="nav-right">Worker Inspection</div>
+<header>
+    <h2>MG-SCANNER</h2>
+    <span>MG COMPOSITE | PRODUCTION TRACKING</span>
 </header>
 
-<main class="worker-page">
+<main class="container">
 
-    <section class="part-info">
-        <p class="info-label">PART IDENTIFICATION</p>
-        <h1>{{ part.serial_number }}</h1>
+    <section class="card">
 
-        <p>
+        <h1>Production Journey</h1>
+
+        <!-- PART DETAILS -->
+
+        <div class="details">
+
+            <strong>Part Number:</strong>
+            {{ part.serial_number }}<br>
+
             <strong>Part Name:</strong>
-            {{ part.part_name }}
-        </p>
+            {{ part.part_name }}<br>
 
-        <p>
-            <strong>Production Date:</strong>
-            {{ part.production_date|date:"d M Y" }}
-        </p>
-    </section>
+            <strong>Project:</strong>
+            {{ part.project_name }}<br>
 
-    {% if current_stage %}
+            <strong>QR Production Date:</strong>
+            {{ part.production_date|date:"d M Y" }}<br>
 
-    <section class="current-stage">
-        <p class="info-label">CURRENT PRODUCTION STAGE</p>
-        <h2>{{ current_stage.stage_name }}</h2>
-        <p>Scan successful. This is the next stage awaiting completion.</p>
-        <span class="stage-status status-{{ current_stage.status|slugify }}">
-            {{ current_stage.status }}
-        </span>
-    </section>
+            <strong>Gelcoating Production Date:</strong>
 
-    {% else %}
+            {% if part.gelcoating_production_date %}
+                {{ part.gelcoating_production_date|date:"d M Y" }}
+            {% else %}
+                Not entered yet
+            {% endif %}
 
-    <section class="current-stage">
-        <h2>Production Completed</h2>
-        <p>All production stages are marked as passed.</p>
-    </section>
-
-    {% endif %}
-
-    <h2>Production Journey</h2>
-
-    {% for stage in part_stages %}
-
-    <section class="stage-item">
-
-        <div>
-            <h3>{{ stage.stage_order }}. {{ stage.stage_name }}</h3>
-            <p>
-                Last updated:
-                {{ stage.updated_at|date:"d M Y, h:i A" }}
-            </p>
         </div>
 
-        <span class="stage-status status-{{ stage.status|slugify }}">
-            {{ stage.status }}
-        </span>
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <!-- REJECTED PART -->
+
+        {% if part.is_rejected %}
+
+            <div class="rejected">
+
+                <h2>PART REJECTED</h2>
+
+                <p>
+                    This part has been rejected.
+                    No further production stages are allowed.
+                </p>
+
+                {% if rejected_stage %}
+
+                    <strong>Rejected At:</strong>
+                    {{ rejected_stage.stage_name }}<br>
+
+                {% endif %}
+
+                {% if rejection_record %}
+
+                    <strong>Rejection Reason:</strong>
+                    {{ rejection_record.defect_name }}<br>
+
+                    <strong>Worker Name:</strong>
+                    {{ rejection_record.worker_name }}<br>
+
+                    <strong>Rejection Date:</strong>
+                    {{ rejection_record.created_at|date:"d M Y, h:i A" }}
+
+                {% endif %}
+
+            </div>
+
+        <!-- CURRENT STAGE -->
+
+        {% elif current_stage %}
+
+            <h3>Current Production Stage</h3>
+
+            <div class="current-stage">
+
+                <div class="stage-name">
+                    {{ current_stage.stage_name }}
+                </div>
+
+                <div class="status">
+                    Status: {{ current_stage.status }}
+                </div>
+
+                {% if current_stage.status == 'Rework Required' %}
+
+                    <div class="rework">
+                        Rework is required at this stage.
+                        Complete the rework before proceeding.
+                    </div>
+
+                {% endif %}
+
+                <!-- GELCOATING DATE -->
+
+                {% if current_stage.stage_name == 'Gelcoating' %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <label for="gelcoating_production_date">
+                            Gelcoating Production Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="gelcoating_production_date"
+                            name="gelcoating_production_date"
+                            value="{% if part.gelcoating_production_date %}{{ part.gelcoating_production_date|date:'Y-m-d' }}{% endif %}"
+                            required
+                        >
+
+                        <button type="submit">
+                            Save Production Date
+                        </button>
+
+                    </form>
+
+                    {% if part.gelcoating_production_date %}
+
+                        <a
+                            class="open-link"
+                            href="{% url 'stage_inspection' part.qr_token current_stage.id %}"
+                        >
+                            Open Gelcoating Inspection
+                        </a>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <!-- OTHER CURRENT STAGES -->
+
+                    <a
+                        class="open-link"
+                        href="{% url 'stage_inspection' part.qr_token current_stage.id %}"
+                    >
+                        Open {{ current_stage.stage_name }} Inspection
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        <!-- ALL STAGES COMPLETED -->
+
+        {% else %}
+
+            <div class="completed">
+
+                <h2>Production Completed</h2>
+
+                <p>
+                    All six production stages have been completed successfully.
+                </p>
+
+            </div>
+
+        {% endif %}
 
     </section>
 
-    {% endfor %}
-
     <footer>
-        <p>© 2026 MG Composite | MG Scanner</p>
-        <p>Production Tracking System</p>
+        © 2026 MG Composite | Production Tracking System
     </footer>
 
 </main>
