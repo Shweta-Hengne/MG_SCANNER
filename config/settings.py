@@ -109,6 +109,7 @@ else:
 
 print("DATABASE ENGINE:", DATABASES['default']['ENGINE'])
 print("DATABASE URL PRESENT:", bool(os.environ.get('DATABASE_URL')))
+print("DB TEST VALUE:", os.environ.get('DB_TEST'))
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
