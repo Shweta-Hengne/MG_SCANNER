@@ -28,6 +28,7 @@ DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
+    '192.168.2.198',
 ]
 
 railway_domain = os.environ.get('RAILWAY_PUBLIC_DOMAIN')

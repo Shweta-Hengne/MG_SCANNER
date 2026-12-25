@@ -1,4 +1,4 @@
-
+import os
 import qrcode
 import base64
 
@@ -347,10 +347,18 @@ def home(request):
                         part_name=selected_part
                     )
 
-                    part_url = (
-                        f"https://mg-scanner-production.up.railway.app"
-                        f"{reverse('part_detail', kwargs={'token': part.qr_token})}"
+                    # QR CODE URL
+                    part_path = reverse(
+                        'part_detail',
+                        kwargs={'token': part.qr_token}
                     )
+
+                    if os.environ.get('LOCAL_NETWORK', 'True').lower() == 'true':
+                        part_url = f"http://192.168.2.198:8000{part_path}"
+                    else:
+                        part_url = (
+                            f"https://mg-scanner-production.up.railway.app{part_path}"
+                        )
 
                     qr = qrcode.make(part_url)
 
