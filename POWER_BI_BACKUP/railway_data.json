@@ -1,0 +1,29 @@
+[
+{
+  "model": "qr_generator.rejectionapprover",
+  "pk": 1,
+  "fields": {
+    "name": "Zeeyad Sir",
+    "password_hash": "pbkdf2_sha256$1500000$2X1NAGO3rsnniPg5Akgf79$riZqEZepK5gY6WhbixalJTvcz5BgBV0PMakz/xyx5ds=",
+    "is_active": true
+  }
+},
+{
+  "model": "qr_generator.rejectionapprover",
+  "pk": 2,
+  "fields": {
+    "name": "Sukesh Sir",
+    "password_hash": "pbkdf2_sha256$1500000$O7Wfe2PrbYHOY3uJzOUZjA$kWbd/w3/cHWlllajfj+28lJMyHi+QM9RgQ55W2bSCDw=",
+    "is_active": true
+  }
+},
+{
+  "model": "qr_generator.rejectionapprover",
+  "pk": 3,
+  "fields": {
+    "name": "Vinayak Sir",
+    "password_hash": "pbkdf2_sha256$1500000$gKMZHAsWLxbmqnbfhYP79k$JLaGKhVpA9MmAtBNRtq4Y+kgWJTCFMUI4IdPyTYSDGY=",
+    "is_active": true
+  }
+}
+]
